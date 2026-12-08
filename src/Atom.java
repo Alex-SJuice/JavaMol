@@ -1,12 +1,12 @@
 import org.joml.Vector3d;
 
-public class Molecule {
+public class Atom {
     private Vector3d position;
     private Vector3d velocity;
 
     private final Element element;
 
-    public Molecule(Vector3d position, Element element) {
+    public Atom(Vector3d position, Element element) {
         this.position = position;
         this.velocity = new Vector3d(0.0);
         this.element = element;
