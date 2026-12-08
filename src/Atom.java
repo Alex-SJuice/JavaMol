@@ -1,31 +1,35 @@
-import org.joml.Vector3d;
+import processing.core.PVector;
 
 public class Atom {
-    private Vector3d position;
-    private Vector3d velocity;
+    private PVector position;
+    private PVector velocity;
 
     private final Element element;
 
-    public Atom(Vector3d position, Element element) {
+    public Atom(PVector position, Element element) {
         this.position = position;
-        this.velocity = new Vector3d(0.0);
+        this.velocity = new PVector(0.0f,0.0f ,0.0f);
         this.element = element;
     }
 
-    public void updatePosition(double delta) {
-        position = velocity.mul(delta);
+    public void updatePosition(float delta) {
+        position.add(velocity.mult(delta));
     }
-    public void applyForce(Vector3d force) {
+    public void applyForce(PVector force) {
         velocity.add(force.div(Elements.mass(element)));
     }
+    public boolean isColliding(Atom other) {
+        PVector otherPosition = other.getPosition();
+        return otherPosition.sub(position).mag() < Elements.radius(other.getElement()) + Elements.radius(element);
+    }
 
-    public Vector3d getPosition() {
+    public PVector getPosition() {
         return position;
     }
-    public Vector3d getVelocity() {
+    public PVector getVelocity() {
         return velocity;
     }
-    public Element element() {
+    public Element getElement() {
         return element;
     }
 }
