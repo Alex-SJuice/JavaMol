@@ -19,8 +19,7 @@ public class Atom {
         velocity.add(force.div(Elements.mass(element)));
     }
     public boolean isColliding(Atom other) {
-        PVector otherPosition = other.getPosition();
-        return otherPosition.sub(position).mag() < Elements.radius(other.getElement()) + Elements.radius(element);
+        return other.getPosition().copy().sub(position).mag() < Elements.radius(other.getElement()) + Elements.radius(element);
     }
 
     public PVector getPosition() {
