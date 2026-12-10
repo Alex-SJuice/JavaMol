@@ -53,9 +53,9 @@ public class Elements {
                 case 3:
                     e1 = Element.valueOf(params[0]);
                     e2 = Element.valueOf(params[1]);
-                    a = doubleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    a = tripleBondLengths.putIfAbsent(e1, new HashMap<>());
                     a.put(e2, Float.parseFloat(params[2]));
-                    b = doubleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    b = tripleBondLengths.putIfAbsent(e2, new HashMap<>());
                     b.put(e1, Float.parseFloat(params[2]));
                     break;
             }
