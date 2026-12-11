@@ -1,0 +1,33 @@
+<component name="libraryTable">
+  <library name="processing.core" type="repository">
+    <properties maven-id="org.processing:core:4.5.3" />
+    <CLASSES>
+      <root url="jar://$MAVEN_REPOSITORY$/org/processing/core/4.5.3/core-4.5.3.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/kotlin-stdlib-2.2.20.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jetbrains/annotations/13.0/annotations-13.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all-main/2.6.0/jogl-all-main-2.6.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-android-aarch64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-android-x86_64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-freebsd-amd64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-amd64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-armv6hf.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-aarch64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-macosx-universal.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-windows-amd64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt-main/2.6.0/gluegen-rt-main-2.6.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-android-aarch64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-android-x86_64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-freebsd-amd64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-amd64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-armv6hf.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-aarch64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-macosx-universal.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-windows-amd64.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/antlr/antlr/2.7.7/antlr-2.7.7.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,99 @@
+import processing.core.PVector;
+
+public class Molecule {
+    int atomCount;
+    int[][] bondMatrix;
+    Atom centralAtom;
+    Atom[] atoms;
+
+    //
+    public Molecule(AvailableMolecules molecule) {
+        switch (molecule) {
+            case CO2:
+                // C, O, O
+                atomCount = 3;
+                bondMatrix = new int[][]{
+                        {0, 2, 2},
+                        {2, 0, 0},
+                        {2, 0, 0}};
+                atoms = new Atom[] {
+                        new Atom(new PVector(0.0f, 0.0f, 0.0f), Element.C, 0),
+                        new Atom(new PVector(0.0f, 0.0f, 0.0f), Element.O, 2),
+                        new Atom(new PVector(0.0f, 0.0f, 0.0f), Element.O, 2)
+                };
+                centralAtom = atoms[0];
+                break;
+        }
+    }
+
+    public void updatePositions(float delta) {
+        for (Atom a : atoms) {
+            a.updatePosition(delta);
+            a.updateLonePairs(delta);
+            a.pullLonePairs();
+        }
+    }
+
+    public void applyBonds(float delta, float tempurature) {
+        for (int i = 0; i < bondMatrix.length - 1; i++) {
+            for (int j = i + 1; j < bondMatrix.length; j++) {
+                int bond = bondMatrix[i][j];
+                if (bond == 0) {
+                    continue;
+                }
+                float bondLength =
+                        switch (bond) {
+                            case 1 -> Elements.singleBondLength(atoms[i].getElement(), atoms[j].getElement());
+                            case 2 -> Elements.doubleBondLength(atoms[i].getElement(), atoms[j].getElement());
+                            case 3 -> Elements.tripleBondLength(atoms[i].getElement(), atoms[j].getElement());
+                            default -> 0.0f;
+                        };
+                PVector axis = atoms[i].getPosition().sub(atoms[j].getPosition());
+                float diff = axis.mag() - bondLength;
+                float massTotal = Elements.mass(atoms[i].getElement()) + Elements.mass(atoms[j].getElement());
+                atoms[i].applyForce(axis.copy().normalize().mult(diff / 2 * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                atoms[j].applyForce(axis.normalize().mult(-diff * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+            }
+        }
+    }
+
+    public void repulse(float delta, float tempurature) {
+        for (int i = 0; i < bondMatrix.length - 1; i++) {
+            for (int j = i + 1; j < bondMatrix.length; j++) {
+                PVector axis = atoms[i].getPosition().sub(atoms[j].getPosition());
+                if (axis.mag() > 0.2) {
+                    float massTotal = Elements.mass(atoms[i].getElement()) + Elements.mass(atoms[j].getElement());
+                    atoms[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                    atoms[j].applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+                }
+                for (LonePair lp : atoms[j].getLonePairs()) {
+                    axis = atoms[j].getPosition().sub(lp.getPosition());
+                    if (axis.mag() > 0.2) {
+                        float massTotal = Elements.mass(atoms[j].getElement()) + LonePair.mass;
+                        atoms[j].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature * LonePair.mass / massTotal));
+                        lp.applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                    }
+                }
+                for (LonePair lp : atoms[i].getLonePairs()) {
+                    axis = atoms[i].getPosition().sub(lp.getPosition());
+                    if (axis.mag() > 0.2) {
+                        float massTotal = Elements.mass(atoms[i].getElement()) + LonePair.mass;
+                        atoms[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature * LonePair.mass / massTotal));
+                        lp.applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+                    }
+                }
+                for (LonePair lp1 : atoms[i].getLonePairs()) {
+                    for (LonePair lp2 : atoms[j].getLonePairs()) {
+                        axis = lp2.getPosition().sub(lp1.getPosition());
+                        if (axis.mag() > 0.2) {
+                            lp2.applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature /2));
+                            lp1.applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature /2));
+                        }
+                    }
+                }
+                atoms[i].pushLonePairs(tempurature);
+                atoms[j].pushLonePairs(tempurature);
+            }
+        }
+    }
+}
