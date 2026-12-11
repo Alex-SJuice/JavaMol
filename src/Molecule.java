@@ -1,10 +1,12 @@
+import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Molecule {
-    int atomCount;
-    int[][] bondMatrix;
-    Atom centralAtom;
-    Atom[] atoms;
+    private int atomCount;
+    private int bondCount;
+    private int[][] bondMatrix;
+    private Atom centralAtom;
+    private Atom[] atoms;
 
     //
     public Molecule(AvailableMolecules molecule) {
@@ -94,6 +96,15 @@ public class Molecule {
                 atoms[i].pushLonePairs(tempurature);
                 atoms[j].pushLonePairs(tempurature);
             }
+        }
+    }
+    public Atom[] getAtoms() {
+        return atoms;
+    }
+
+    public void drawMolecule(PApplet sketch, float r, float rodWidth, boolean showLonePairs) {
+        for(Atom a : atoms) {
+            a.drawAtom(sketch, r, showLonePairs);
         }
     }
 }

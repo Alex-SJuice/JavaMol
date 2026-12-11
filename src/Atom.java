@@ -1,3 +1,4 @@
+import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Atom {
@@ -58,5 +59,23 @@ public class Atom {
     }
     public Element getElement() {
         return element;
+    }
+
+    public void drawAtom(PApplet sketch, float r, boolean showLonePairs) {
+        sketch.pushMatrix();
+        sketch.fill(Elements.color(element));
+        sketch.translate(position.x, position.y, position.z);
+        sketch.sphere(Elements.radius(element) * r);
+        sketch.popMatrix();
+        if (showLonePairs) {
+            sketch.fill(PApplet.unhex("a2eff5"));
+            for (LonePair lp : lonePairs) {
+                PVector p = lp.getPosition();
+                sketch.pushMatrix();
+                sketch.translate(p.x, p.y, p.z);
+                sketch.sphere(0.5f);
+                sketch.popMatrix();
+            }
+        }
     }
 }
