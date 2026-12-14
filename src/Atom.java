@@ -1,3 +1,4 @@
+import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Atom {
@@ -12,17 +13,18 @@ public class Atom {
         this.velocity = new PVector(0.0f,0.0f ,0.0f);
         this.element = element;
         this.lonePairs = new LonePair[lonePairCount];
-        for (LonePair a : lonePairs) {
-            a = new LonePair(position);
+        for (int i = 0; i < lonePairCount; i++) {
+            lonePairs[i] = new LonePair(position);
         }
     }
 
     public void updatePosition(float delta) {
-        position.add(velocity.mult(delta));
+        position.add(velocity.copy().mult(delta));
+        velocity.mult(0.9f);
     }
     public void updateLonePairs(float delta) {
-        for (LonePair a : lonePairs) {
-            a.updatePosition(delta);
+        for (int i = 0; i < lonePairs.length; i++) {
+            lonePairs[i].updatePosition(delta);
         }
     }
     public void pullLonePairs() {
@@ -31,6 +33,7 @@ public class Atom {
         }
     }
     public void pushLonePairs(float tempurature) {
+        if (lonePairs.length == 0) { return; }
         for (int i = 0; i < lonePairs.length-1; i++) {
             for (int j = i + 1; j < lonePairs.length; j++) {
                 PVector axis = lonePairs[i].getPosition().sub(lonePairs[j].getPosition());
@@ -58,5 +61,23 @@ public class Atom {
     }
     public Element getElement() {
         return element;
+    }
+
+    public void drawAtom(PApplet sketch, float r, boolean showLonePairs) {
+        sketch.pushMatrix();
+        sketch.fill(Elements.color(element));
+        sketch.translate(position.x, position.y, position.z);
+        sketch.sphere(Elements.radius(element) * r);
+        sketch.popMatrix();
+        if (showLonePairs) {
+            sketch.fill(PApplet.unhex("a2eff5"));
+            for (LonePair lp : lonePairs) {
+                PVector p = lp.getPosition();
+                sketch.pushMatrix();
+                sketch.translate(p.x, p.y, p.z);
+                sketch.sphere(0.5f * r);
+                sketch.popMatrix();
+            }
+        }
     }
 }

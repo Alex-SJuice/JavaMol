@@ -1,10 +1,12 @@
+import processing.core.PApplet;
 import processing.core.PVector;
 
 public class Molecule {
-    int atomCount;
-    int[][] bondMatrix;
-    Atom centralAtom;
-    Atom[] atoms;
+    private int atomCount;
+    private int bondCount;
+    private int[][] bondMatrix;
+    private Atom centralAtom;
+    private Atom[] atoms;
 
     //
     public Molecule(AvailableMolecules molecule) {
@@ -17,9 +19,20 @@ public class Molecule {
                         {2, 0, 0},
                         {2, 0, 0}};
                 atoms = new Atom[] {
-                        new Atom(new PVector(0.0f, 0.0f, 0.0f), Element.C, 0),
-                        new Atom(new PVector(0.0f, 0.0f, 0.0f), Element.O, 2),
-                        new Atom(new PVector(0.0f, 0.0f, 0.0f), Element.O, 2)
+                        new Atom(new PVector(1.0f, 0.0f, 0.0f), Element.C, 0),
+                        new Atom(new PVector(-1.0f, 0.0f, 0.0f), Element.O, 2),
+                        new Atom(new PVector(0.0f, 0.0f, 1.0f), Element.O, 2)
+                };
+                centralAtom = atoms[0];
+                break;
+            case O2:
+                atomCount = 2;
+                bondMatrix = new int[][]{
+                        {0, 2},
+                        {2, 0}};
+                atoms = new Atom[] {
+                        new Atom(new PVector(1.0f, 0.0f, 0.0f), Element.O, 2),
+                        new Atom(new PVector(-1.0f, 0.0f, 0.0f), Element.O, 2)
                 };
                 centralAtom = atoms[0];
                 break;
@@ -51,8 +64,8 @@ public class Molecule {
                 PVector axis = atoms[i].getPosition().sub(atoms[j].getPosition());
                 float diff = axis.mag() - bondLength;
                 float massTotal = Elements.mass(atoms[i].getElement()) + Elements.mass(atoms[j].getElement());
-                atoms[i].applyForce(axis.copy().normalize().mult(diff / 2 * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
-                atoms[j].applyForce(axis.normalize().mult(-diff * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+                atoms[i].applyForce(axis.copy().normalize().mult(-diff / 2 * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                atoms[j].applyForce(axis.normalize().mult(diff * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
             }
         }
     }
@@ -61,39 +74,59 @@ public class Molecule {
         for (int i = 0; i < bondMatrix.length - 1; i++) {
             for (int j = i + 1; j < bondMatrix.length; j++) {
                 PVector axis = atoms[i].getPosition().sub(atoms[j].getPosition());
-                if (axis.mag() > 0.2) {
+                if (axis.mag() > 0.001) {
                     float massTotal = Elements.mass(atoms[i].getElement()) + Elements.mass(atoms[j].getElement());
-                    atoms[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
-                    atoms[j].applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+                    atoms[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                    atoms[j].applyForce(axis.copy().normalize().mult(-1.0f / axis.mag() * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+                } else {
+                    float massTotal = Elements.mass(atoms[i].getElement()) + Elements.mass(atoms[j].getElement());
+                    atoms[i].applyForce(axis.copy().normalize().mult(1.0f * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                    atoms[j].applyForce(axis.copy().normalize().mult(-1.0f * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
                 }
-                for (LonePair lp : atoms[j].getLonePairs()) {
+                for (LonePair lp : atoms[i].getLonePairs()) {
+                    if (lp == null) { break; }
                     axis = atoms[j].getPosition().sub(lp.getPosition());
                     if (axis.mag() > 0.2) {
                         float massTotal = Elements.mass(atoms[j].getElement()) + LonePair.mass;
-                        atoms[j].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature * LonePair.mass / massTotal));
-                        lp.applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
+                        atoms[j].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() * tempurature * LonePair.mass / massTotal));
+                        lp.applyForce(axis.normalize().mult(-1.0f / axis.mag() * tempurature * Elements.mass(atoms[j].getElement()) / massTotal));
                     }
                 }
-                for (LonePair lp : atoms[i].getLonePairs()) {
+                for (LonePair lp : atoms[j].getLonePairs()) {
+                    if (lp == null) { break; }
                     axis = atoms[i].getPosition().sub(lp.getPosition());
                     if (axis.mag() > 0.2) {
                         float massTotal = Elements.mass(atoms[i].getElement()) + LonePair.mass;
-                        atoms[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature * LonePair.mass / massTotal));
-                        lp.applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
+                        atoms[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() * tempurature * LonePair.mass / massTotal));
+                        lp.applyForce(axis.normalize().mult(-1.0f / axis.mag() * tempurature * Elements.mass(atoms[i].getElement()) / massTotal));
                     }
                 }
                 for (LonePair lp1 : atoms[i].getLonePairs()) {
+                    if (lp1 == null) { break; }
                     for (LonePair lp2 : atoms[j].getLonePairs()) {
+                        if (lp2 == null) { break; }
                         axis = lp2.getPosition().sub(lp1.getPosition());
                         if (axis.mag() > 0.2) {
-                            lp2.applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature /2));
-                            lp1.applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature /2));
+                            lp2.applyForce(axis.copy().normalize().mult(1.0f / axis.mag() * tempurature /2));
+                            lp1.applyForce(axis.normalize().mult(-1.0f / axis.mag() * tempurature /2));
                         }
                     }
                 }
                 atoms[i].pushLonePairs(tempurature);
                 atoms[j].pushLonePairs(tempurature);
             }
+        }
+    }
+    public Atom[] getAtoms() {
+        return atoms;
+    }
+    public PVector getCenterPosition() {
+        return centralAtom.getPosition();
+    }
+
+    public void drawMolecule(PApplet sketch, float r, float rodWidth, boolean showLonePairs) {
+        for(Atom a : atoms) {
+            a.drawAtom(sketch, r, showLonePairs);
         }
     }
 }
