@@ -15,6 +15,7 @@ public class Elements {
     public static void loadFromFile(File file) throws IOException {
         masses = new HashMap<>();
         radii = new HashMap<>();
+        colors = new HashMap<>();
         singleBondLengths = new HashMap<>();
         doubleBondLengths = new HashMap<>();
         tripleBondLengths = new HashMap<>();
@@ -32,30 +33,36 @@ public class Elements {
                 case 0:
                     masses.put(Element.valueOf(params[0]), Float.parseFloat(params[1]));
                     radii.put(Element.valueOf(params[0]), Float.parseFloat(params[2]));
-                    colors.put(Element.valueOf(params[0]), Integer.parseInt(params[3], 16));
+                    colors.put(Element.valueOf(params[0]), Integer.parseUnsignedInt(params[3], 16));
                     break;
                 case 1:
                     Element e1 = Element.valueOf(params[0]);
                     Element e2 = Element.valueOf(params[1]);
-                    Map<Element, Float> a = singleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    singleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    Map<Element, Float> a = singleBondLengths.get(e1);
                     a.put(e2, Float.parseFloat(params[2]));
-                    Map<Element, Float> b = singleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    singleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    Map<Element, Float> b = singleBondLengths.get(e2);
                     b.put(e1, Float.parseFloat(params[2]));
                     break;
                 case 2:
                     e1 = Element.valueOf(params[0]);
                     e2 = Element.valueOf(params[1]);
-                    a = doubleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    doubleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    a = doubleBondLengths.get(e1);
                     a.put(e2, Float.parseFloat(params[2]));
-                    b = doubleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    doubleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    b = doubleBondLengths.get(e2);
                     b.put(e1, Float.parseFloat(params[2]));
                     break;
                 case 3:
                     e1 = Element.valueOf(params[0]);
                     e2 = Element.valueOf(params[1]);
-                    a = tripleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    tripleBondLengths.putIfAbsent(e1, new HashMap<>());
+                    a = tripleBondLengths.get(e1);
                     a.put(e2, Float.parseFloat(params[2]));
-                    b = tripleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    tripleBondLengths.putIfAbsent(e2, new HashMap<>());
+                    b = tripleBondLengths.get(e2);
                     b.put(e1, Float.parseFloat(params[2]));
                     break;
             }

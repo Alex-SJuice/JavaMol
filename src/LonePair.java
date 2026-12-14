@@ -13,6 +13,7 @@ public class LonePair {
 
     public void updatePosition(float delta) {
         position.add(velocity.mult(delta));
+        velocity.mult(0.9f);
     }
     public void applyForce(PVector force) {
         velocity.add(force.div(LonePair.mass));
