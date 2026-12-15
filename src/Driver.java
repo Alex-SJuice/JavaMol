@@ -61,6 +61,17 @@ public class Driver extends PApplet {
         float deltaY = mouseY - pmouseY;
         camera_angles.x += deltaX / 30.0f;
         camera_angles.y += deltaY / 30.0f;
+	if (camera_angles.y > PI) {
+	    camera_angles.y = PI;	
+	}
+	if (camera_angles.y < -PI) {
+	    camera_angles.y = -PI;
+	} 
+    }
+	
+    @Override
+    public void mouseWheel(MouseEvent event) {
+        camera_pole += (float)event.getCount() / 10.0f;
     }
 	
     @Override
@@ -68,21 +79,21 @@ public class Driver extends PApplet {
 	if (time != 0.0f ) {
 	    switch (key) {
 	    case '1':
-            molecule = new Molecule(AvailableMolecules.O2);
-            time = 0.0f;
-            break;
-        case '2':
-            molecule = new Molecule(AvailableMolecules.H2O);
-            time = 0.0f;
-            break;
+            	molecule = new Molecule(AvailableMolecules.O2);
+            	time = 0.0f;
+            	break;
+            case '2':
+            	molecule = new Molecule(AvailableMolecules.H2O);
+            	time = 0.0f;
+            	break;
 	    case '3':
-            molecule = new Molecule(AvailableMolecules.CO2);
-            time = 0.0f;
-            break;
-        case '4':
-            molecule = new Molecule(AvailableMolecules.CH4);
-            time = 0.0f;
-            break;
+            	molecule = new Molecule(AvailableMolecules.CO2);
+            	time = 0.0f;
+            	break;
+       	    case '4':
+            	molecule = new Molecule(AvailableMolecules.CH4);
+            	time = 0.0f;
+            	break;
 	    }	
 	}
     }
