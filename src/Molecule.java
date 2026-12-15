@@ -1,6 +1,11 @@
 import processing.core.PApplet;
 import processing.core.PVector;
 
+/**
+ * Represents the molecule in the simulation
+ * Holds all of the data for the atoms
+ * @author Alex Park
+ */
 public class Molecule {
     private int atomCount;
     private int bondCount;
@@ -49,9 +54,30 @@ public class Molecule {
                 };
                 centralAtom = atoms[1];
                 break;
+            case CH4:
+                atomCount = 5;
+                bondMatrix = new int[][]{
+                        {0, 1, 1, 1, 1},
+                        {1, 0, 0, 0, 0},
+                        {1, 0, 0, 0, 0},
+                        {1, 0, 0, 0, 0},
+                        {1, 0, 0, 0, 0}};
+                atoms = new Atom[] {
+                        new Atom(PVector.random3D(), Element.C, 0),
+                        new Atom(PVector.random3D(), Element.H, 0),
+                        new Atom(PVector.random3D(), Element.H, 0),
+                        new Atom(PVector.random3D(), Element.H, 0),
+                        new Atom(PVector.random3D(), Element.H, 0)
+                };
+                centralAtom = atoms[0];
+                break;
         }
     }
 
+    /**
+     * Updates the position of all atoms
+     * @param delta change in time
+     */
     public void updatePositions(float delta) {
         for (Atom a : atoms) {
             a.updatePosition(delta);
@@ -59,7 +85,12 @@ public class Molecule {
         }
     }
 
-    public void applyBonds(float delta, float tempurature, float r) {
+    /**
+     * Pulls bonded atoms together
+     * @param tempurature how strongly to apply the force
+     * @param r scale factor
+     */
+    public void applyBonds(float tempurature, float r) {
         for (int i = 0; i < bondMatrix.length - 1; i++) {
             for (int j = i + 1; j < bondMatrix.length; j++) {
                 int bond = bondMatrix[i][j];
@@ -84,7 +115,14 @@ public class Molecule {
         }
     }
 
-    public void repulse(float delta, float tempurature) {
+    /**
+     * Pushes
+     * 1. Atoms away from other atoms
+     * 2. Atoms away from lone pairs
+     * 3. lone pairs from lone pairs
+     * @param tempurature how strongly to apply the force
+     */
+    public void repulse(float tempurature) {
         for (int i = 0; i < bondMatrix.length - 1; i++) {
             for (int j = i + 1; j < bondMatrix.length; j++) {
                 PVector axis = atoms[i].getPosition().sub(atoms[j].getPosition());
@@ -134,14 +172,21 @@ public class Molecule {
             atoms[i].pushLonePairs(tempurature);
         }
     }
-    public Atom[] getAtoms() {
-        return atoms;
-    }
+
+    /**
+     * @return position of the central atom
+     */
     public PVector getCenterPosition() {
         return centralAtom.getPosition();
     }
 
-    public void drawMolecule(PApplet sketch, float r, float rodWidth, boolean showLonePairs) {
+    /**
+     * Draws the molecule
+     * @param sketch main sketch
+     * @param r scale factor
+     * @param showLonePairs whether to show lone pairs
+     */
+    public void drawMolecule(PApplet sketch, float r, boolean showLonePairs) {
         for(Atom a : atoms) {
             a.drawAtom(sketch, r, showLonePairs);
         }

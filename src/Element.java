@@ -1,3 +1,6 @@
+/**
+ * Every element available to the simulation
+ */
 public enum Element {
-    H, He, Li, Be, B, C, O, N
+    H, B, C, O, N
 }

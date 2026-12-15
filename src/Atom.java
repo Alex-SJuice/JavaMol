@@ -1,6 +1,11 @@
 import processing.core.PApplet;
 import processing.core.PVector;
 
+/**
+ * Represents one atom in the simulation
+ * Stores its own lone pairs
+ * @author Alex Park
+ */
 public class Atom {
     private PVector position;
     private PVector velocity;
@@ -18,15 +23,27 @@ public class Atom {
         }
     }
 
+    /**
+     * updates the position of the atom
+     * @param delta change in time
+     */
     public void updatePosition(float delta) {
         position.add(velocity.copy().mult(delta));
         velocity.mult(0.9f);
     }
+    /**
+     * updates the positions of all lone pairs
+     * @param delta change in time
+     */
     public void updateLonePairs(float delta) {
         for (int i = 0; i < lonePairs.length; i++) {
             lonePairs[i].updatePosition(delta);
         }
     }
+    /**
+     * pulls lone pairs towards parent atom
+     * @param tempurature how strongly to apply the force
+     */
     public void pullLonePairs(float tempurature) {
         for (LonePair a : lonePairs) {
             PVector axis = a.getPosition().sub(position);
@@ -36,6 +53,11 @@ public class Atom {
             }
         }
     }
+
+    /**
+     * Pushes lone pairs away from eachother
+     * @param tempurature how strongly to apply the force
+     */
     public void pushLonePairs(float tempurature) {
         if (lonePairs.length == 0) { return; }
         for (int i = 0; i < lonePairs.length-1; i++) {
@@ -52,11 +74,12 @@ public class Atom {
         }
     }
 
+    /**
+     * Applies a force to the atom
+     * @param force the force
+     */
     public void applyForce(PVector force) {
         velocity.add(force.div(Elements.mass(element)));
-    }
-    public boolean isColliding(Atom other) {
-        return other.getPosition().copy().sub(position).mag() < Elements.radius(other.getElement()) + Elements.radius(element);
     }
 
     public LonePair[] getLonePairs() { return lonePairs; }
@@ -70,6 +93,12 @@ public class Atom {
         return element;
     }
 
+    /**
+     * Draws the atom
+     * @param sketch the main processing sketch
+     * @param r scale factor
+     * @param showLonePairs whether to draw lone pairs
+     */
     public void drawAtom(PApplet sketch, float r, boolean showLonePairs) {
         sketch.pushMatrix();
         sketch.fill(Elements.color(element));

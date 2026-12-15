@@ -4,6 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * Stores all of the data about every available element
+ */
 public class Elements {
     private static Map<Element, Float> masses;
     private static Map<Element, Float> radii;
@@ -12,6 +15,12 @@ public class Elements {
     private static Map<Element, Map<Element, Float>> doubleBondLengths;
     private static Map<Element, Map<Element, Float>> tripleBondLengths;
 
+    /**
+     * Loads data about each element from a file
+     * mass, radius, color (arbitrary), single, double, triple bond length between every other element
+     * @param file the data file
+     * @throws IOException
+     */
     public static void loadFromFile(File file) throws IOException {
         masses = new HashMap<>();
         radii = new HashMap<>();

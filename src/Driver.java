@@ -4,6 +4,10 @@ import processing.core.PVector;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Main driver class
+ * @author Alex Park
+ */
 public class Driver extends PApplet {
     private Molecule molecule;
     private float camera_pole;
@@ -31,8 +35,8 @@ public class Driver extends PApplet {
 
     @Override
     public void draw() {
-        molecule.repulse(1.0f/frameRate, min(time, 10.0f));
-        molecule.applyBonds(1.0f/frameRate, min(time, 10.0f), 1.0f);
+        molecule.repulse(min(time, 10.0f));
+        molecule.applyBonds(Math.min(time, 10.0f), 1.0f);
         molecule.updatePositions(1.0f/frameRate);
         background(192);
         lights();
@@ -41,7 +45,7 @@ public class Driver extends PApplet {
 		molecule.getCenterPosition().z + camera_pole * (float)Math.sin(camera_angles.x),
                 molecule.getCenterPosition().x, molecule.getCenterPosition().y, molecule.getCenterPosition().z,
                 0.0f, 1.0f, 0.0f);
-        molecule.drawMolecule(this, 1.0f, 1.0f, false);
+        molecule.drawMolecule(this, 1.0f, false);
 	time += 1.0f / 20.0f;
     }
 
@@ -55,8 +59,8 @@ public class Driver extends PApplet {
     public void mouseDragged() {
         float deltaX = mouseX - pmouseX;
         float deltaY = mouseY - pmouseY;
-        camera_angles.x += deltaX / 10.0f;
-        camera_angles.y += deltaY / 10.0f;
+        camera_angles.x += deltaX / 30.0f;
+        camera_angles.y += deltaY / 30.0f;
     }
 	
     @Override
@@ -64,17 +68,21 @@ public class Driver extends PApplet {
 	if (time != 0.0f ) {
 	    switch (key) {
 	    case '1':
-		molecule = new Molecule(AvailableMolecules.O2);
-		time = 0.0f;
-		break;
-	    case '2':
-		molecule = new Molecule(AvailableMolecules.H2O);
-		time = 0.0f;
-		break;
+            molecule = new Molecule(AvailableMolecules.O2);
+            time = 0.0f;
+            break;
+        case '2':
+            molecule = new Molecule(AvailableMolecules.H2O);
+            time = 0.0f;
+            break;
 	    case '3':
-		molecule = new Molecule(AvailableMolecules.CO2);
-		time = 0.0f;
-		break;
+            molecule = new Molecule(AvailableMolecules.CO2);
+            time = 0.0f;
+            break;
+        case '4':
+            molecule = new Molecule(AvailableMolecules.CH4);
+            time = 0.0f;
+            break;
 	    }	
 	}
     }
