@@ -4,7 +4,7 @@ public class LonePair {
     private PVector position;
     private PVector velocity;
     public static final float mass = 1.0f;
-    public static final float radius = 1.0f;
+    public static final float radius = 2.0f;
 
     public LonePair(PVector position) {
         this.position = position;
@@ -20,8 +20,5 @@ public class LonePair {
     }
     public PVector getPosition() {
         return position.copy();
-    }
-    public void setPosition(PVector position) {
-        this.position = position;
     }
 }

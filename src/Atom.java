@@ -14,7 +14,7 @@ public class Atom {
         this.element = element;
         this.lonePairs = new LonePair[lonePairCount];
         for (int i = 0; i < lonePairCount; i++) {
-            lonePairs[i] = new LonePair(position);
+            lonePairs[i] = new LonePair(PVector.random3D());
         }
     }
 
@@ -27,9 +27,13 @@ public class Atom {
             lonePairs[i].updatePosition(delta);
         }
     }
-    public void pullLonePairs() {
+    public void pullLonePairs(float tempurature) {
         for (LonePair a : lonePairs) {
-             a.setPosition(a.getPosition().sub(position).normalize().mult(LonePair.radius + Elements.radius(element)));
+            PVector axis = a.getPosition().sub(position);
+            if (axis.mag() > 0.2) {
+                a.applyForce(axis.copy().normalize().mult(-0.5f * (float)Math.pow(axis.mag(), 0.5) * tempurature / 2));
+                applyForce(axis.copy().normalize().mult(0.5f * (float)Math.pow(axis.mag(), 0.5) * tempurature / 2));
+            }
         }
     }
     public void pushLonePairs(float tempurature) {
@@ -38,8 +42,11 @@ public class Atom {
             for (int j = i + 1; j < lonePairs.length; j++) {
                 PVector axis = lonePairs[i].getPosition().sub(lonePairs[j].getPosition());
                 if (axis.mag() > 0.2) {
-                    lonePairs[i].applyForce(axis.copy().normalize().mult(1.0f / axis.mag() / axis.mag() * tempurature / 2));
-                    lonePairs[j].applyForce(axis.normalize().mult(-1.0f / axis.mag() / axis.mag() * tempurature / 2));
+                    lonePairs[i].applyForce(axis.copy().normalize().mult(10.0f / axis.mag() * tempurature / 2));
+                    lonePairs[j].applyForce(axis.copy().normalize().mult(-10.0f / axis.mag() * tempurature / 2));
+                } else {
+                    lonePairs[i].applyForce(axis.copy().normalize().mult(100.0f * tempurature / 2));
+                    lonePairs[j].applyForce(axis.copy().normalize().mult(-100.0f * tempurature / 2));
                 }
             }
         }
@@ -70,12 +77,13 @@ public class Atom {
         sketch.sphere(Elements.radius(element) * r);
         sketch.popMatrix();
         if (showLonePairs) {
-            sketch.fill(PApplet.unhex("a2eff5"));
+            sketch.fill(0, 0, 255);
             for (LonePair lp : lonePairs) {
                 PVector p = lp.getPosition();
+                System.out.println(p);
                 sketch.pushMatrix();
                 sketch.translate(p.x, p.y, p.z);
-                sketch.sphere(0.5f * r);
+                sketch.sphere(LonePair.radius * r);
                 sketch.popMatrix();
             }
         }

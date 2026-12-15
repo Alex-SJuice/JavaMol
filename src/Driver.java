@@ -6,7 +6,7 @@ import java.io.IOException;
 
 public class Driver extends PApplet {
     private Molecule molecule;
-    private PVector camera_pole;
+    private float camera_pole;
     private PVector camera_angles;
 
     @Override
@@ -21,23 +21,23 @@ public class Driver extends PApplet {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        camera_pole = new PVector(1.0f, 0.0f, 0.0f);
-        camera_angles = new PVector(0.0f, 0.0f, 0.0f);
-        molecule = new Molecule(AvailableMolecules.CO2);
+        camera_pole = 70.0f;
+        camera_angles = new PVector(0.0f, 0.0f);
+        molecule = new Molecule(AvailableMolecules.H2O);
         noStroke();
     }
 
     @Override
     public void draw() {
-        molecule.repulse(1.0f/frameRate, frameCount / 100.0f);
-        molecule.applyBonds(1.0f/frameRate, frameCount / 100.0f);
+        molecule.repulse(1.0f/frameRate, min(frameCount / 20.0f, 10.0f));
+        molecule.applyBonds(1.0f/frameRate, min(frameCount / 20.0f, 10.0f), 1.0f);
         molecule.updatePositions(1.0f/frameRate);
         background(192);
         lights();
-        camera(molecule.getCenterPosition().x + 70.0f, molecule.getCenterPosition().y, molecule.getCenterPosition().z,
-                0.0f, 0.0f, 0.0f,
+        camera(molecule.getCenterPosition().x + camera_pole * (float)Math.cos(camera_angles.x), molecule.getCenterPosition().y + camera_pole * (float)Math.sin(camera_angles.y), molecule.getCenterPosition().z + camera_pole * (float)Math.sin(camera_angles.x),
+                molecule.getCenterPosition().x, molecule.getCenterPosition().y, molecule.getCenterPosition().z,
                 0.0f, 1.0f, 0.0f);
-        molecule.drawMolecule(this, 1.0f, 1.0f, true);
+        molecule.drawMolecule(this, 1.0f, 1.0f, false);
     }
 
     public static void main(String[] args){
@@ -50,8 +50,7 @@ public class Driver extends PApplet {
     public void mouseDragged() {
         float deltaX = mouseX - pmouseX;
         float deltaY = mouseY - pmouseY;
-        camera_angles.x += deltaX;
-        camera_angles.y += deltaY;
-        //camera_pole.x
+        camera_angles.x += deltaX / 10.0f;
+        camera_angles.y += deltaY / 10.0f;
     }
 }
