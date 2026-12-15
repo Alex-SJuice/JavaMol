@@ -1,8 +1,11 @@
+package com.JavaMol;
+
 import processing.core.PApplet;
 import processing.core.PVector;
 
 /**
- * Represents the molecule in the simulation
+ * Represents the molecule in the simulation.
+ *
  * Holds all of the data for the atoms
  * @author Alex Park
  */
@@ -117,8 +120,11 @@ public class Molecule {
 
     /**
      * Pushes
+     *
      * 1. Atoms away from other atoms
+     *
      * 2. Atoms away from lone pairs
+     *
      * 3. lone pairs from lone pairs
      * @param tempurature how strongly to apply the force
      */

@@ -1,8 +1,11 @@
+package com.JavaMol;
+
 import processing.core.PApplet;
 import processing.core.PVector;
 
 /**
- * Represents one atom in the simulation
+ * Represents one atom in the simulation.
+ *
  * Stores its own lone pairs
  * @author Alex Park
  */
@@ -109,7 +112,6 @@ public class Atom {
             sketch.fill(0, 0, 255);
             for (LonePair lp : lonePairs) {
                 PVector p = lp.getPosition();
-                System.out.println(p);
                 sketch.pushMatrix();
                 sketch.translate(p.x, p.y, p.z);
                 sketch.sphere(LonePair.radius * r);

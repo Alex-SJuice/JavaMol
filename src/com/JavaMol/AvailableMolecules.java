@@ -1,3 +1,5 @@
+package com.JavaMol;
+
 /**
  * Every molecule the program can show
  */

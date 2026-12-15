@@ -1,3 +1,5 @@
+package com.JavaMol;
+
 /**
  * Every element available to the simulation
  */

@@ -1,5 +1,8 @@
+package com.JavaMol;
+
 import processing.core.PApplet;
 import processing.core.PVector;
+import processing.event.MouseEvent;
 
 import java.io.File;
 import java.io.IOException;
@@ -59,19 +62,19 @@ public class Driver extends PApplet {
     public void mouseDragged() {
         float deltaX = mouseX - pmouseX;
         float deltaY = mouseY - pmouseY;
-        camera_angles.x += deltaX / 30.0f;
-        camera_angles.y += deltaY / 30.0f;
-	if (camera_angles.y > PI) {
-	    camera_angles.y = PI;	
-	}
-	if (camera_angles.y < -PI) {
-	    camera_angles.y = -PI;
-	} 
+        camera_angles.x += deltaX / 60.0f;
+        camera_angles.y -= deltaY / 60.0f;
+        if (camera_angles.y > PI / 2.0f) {
+            camera_angles.y = PI / 2.0f;
+        }
+        if (camera_angles.y < -PI / 2.0f) {
+            camera_angles.y = -PI / 2.0f;
+        }
     }
 	
     @Override
     public void mouseWheel(MouseEvent event) {
-        camera_pole += (float)event.getCount() / 10.0f;
+        camera_pole += (float)event.getCount();
     }
 	
     @Override
