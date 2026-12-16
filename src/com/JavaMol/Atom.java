@@ -51,8 +51,8 @@ public class Atom {
         for (LonePair a : lonePairs) {
             PVector axis = a.getPosition().sub(position);
             if (axis.mag() > 0.2) {
-                a.applyForce(axis.copy().normalize().mult(-0.5f * (float)Math.pow(axis.mag(), 0.5) * tempurature / 2));
-                applyForce(axis.copy().normalize().mult(0.5f * (float)Math.pow(axis.mag(), 0.5) * tempurature / 2));
+                a.applyForce(axis.copy().normalize().mult(-0.3f * (float)Math.pow(axis.mag(), 2.0) * tempurature / 2));
+                applyForce(axis.copy().normalize().mult(0.3f * (float)Math.pow(axis.mag(), 2.0) * tempurature / 2));
             }
         }
     }
@@ -67,8 +67,8 @@ public class Atom {
             for (int j = i + 1; j < lonePairs.length; j++) {
                 PVector axis = lonePairs[i].getPosition().sub(lonePairs[j].getPosition());
                 if (axis.mag() > 0.2) {
-                    lonePairs[i].applyForce(axis.copy().normalize().mult(10.0f / axis.mag() * tempurature / 2));
-                    lonePairs[j].applyForce(axis.copy().normalize().mult(-10.0f / axis.mag() * tempurature / 2));
+                    lonePairs[i].applyForce(axis.copy().normalize().mult(4.0f / (float)Math.pow(axis.mag(), 1.5f) * tempurature ));
+                    lonePairs[j].applyForce(axis.copy().normalize().mult(-4.0f / (float)Math.pow(axis.mag(), 1.5f) * tempurature ));
                 } else {
                     lonePairs[i].applyForce(axis.copy().normalize().mult(100.0f * tempurature / 2));
                     lonePairs[j].applyForce(axis.copy().normalize().mult(-100.0f * tempurature / 2));

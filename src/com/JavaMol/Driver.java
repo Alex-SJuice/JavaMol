@@ -38,8 +38,8 @@ public class Driver extends PApplet {
 
     @Override
     public void draw() {
-        molecule.repulse(min(time, 10.0f));
-        molecule.applyBonds(Math.min(time, 10.0f), 1.0f);
+        molecule.repulse(min(time, 20.0f));
+        molecule.applyBonds(Math.min(time, 20.0f), 1.0f);
         molecule.updatePositions(1.0f/frameRate);
         background(192);
         lights();
@@ -48,7 +48,7 @@ public class Driver extends PApplet {
 		molecule.getCenterPosition().z + camera_pole * (float)Math.sin(camera_angles.x),
                 molecule.getCenterPosition().x, molecule.getCenterPosition().y, molecule.getCenterPosition().z,
                 0.0f, 1.0f, 0.0f);
-        molecule.drawMolecule(this, 1.0f, false);
+        molecule.drawMolecule(this, 1.0f, true);
 	time += 1.0f / 20.0f;
     }
 
@@ -81,7 +81,7 @@ public class Driver extends PApplet {
     public void keyPressed() {
 	if (time != 0.0f ) {
 	    switch (key) {
-	    case '1':
+	        case '1':
             	molecule = new Molecule(AvailableMolecules.O2);
             	time = 0.0f;
             	break;
@@ -89,7 +89,7 @@ public class Driver extends PApplet {
             	molecule = new Molecule(AvailableMolecules.H2O);
             	time = 0.0f;
             	break;
-	    case '3':
+	        case '3':
             	molecule = new Molecule(AvailableMolecules.CO2);
             	time = 0.0f;
             	break;
@@ -97,6 +97,10 @@ public class Driver extends PApplet {
             	molecule = new Molecule(AvailableMolecules.CH4);
             	time = 0.0f;
             	break;
+            case '5':
+                molecule = new Molecule(AvailableMolecules.CH3OH);
+                time = 0.0f;
+                break;
 	    }	
 	}
     }

@@ -2,11 +2,11 @@ C 1.0 5.0 FF111111
 O 1.0 5.0 FFFF0000
 H 1.0 3.0 FFFFFFFF
 # single bonds
-C O 10.0
-C H 7.0
-H O 7.0
+C O 9.0
+C H 8.0
+H O 8.0
 # double bonds
-C O 1.0
-O O 5.0
+C O 8.0
+O O 8.0
 # triple bonds
 C O 2.07
