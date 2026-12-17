@@ -25,7 +25,7 @@ public class Driver extends PApplet {
     @Override
     public void setup(){
         try {
-            Elements.loadFromFile(new File("yippee.txt"));
+            Elements.loadFromFile(new File("element_data.txt"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
