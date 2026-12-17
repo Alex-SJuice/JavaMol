@@ -10,6 +10,9 @@ This project is our final for the Data Structures and Algorithms class. It is a 
 
 **Libraries used:** Processing for Java
 
+### How to use
+It is easiest to open the project in Intellij and run the Driver class from there.
+
 ### Data Structures Utilized
  - The graph data structure was used for encoding the bonds between atoms.
  - The set data structure used 
